@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aura Voice - Premium Text-to-Speech Reader</title>
+    <meta name="description" content="A premium, local glassmorphic Text-to-Speech web application using the Web Speech API with real-time word highlighting, statistics, and voice adjustments.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="mesh-background"></div>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-main">
+                <h1 class="app-logo">Aura <span>Voice</span></h1>
+                <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+            </div>
+            <p class="app-subtitle">Experience your text in natural, flowing audio</p>
+        </header>
+
+        <main class="main-card" id="mainCard">
+            <!-- Alert message for browser compatibility -->
+            <div id="compatAlert" class="compat-alert hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="alert-icon"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Web Speech API is not fully supported in this browser. Some features may not work.</span>
+            </div>
+
+            <!-- View Modes: Editor vs. Karaoke Reader -->
+            <div class="view-container">
+                <!-- 1. EDIT MODE -->
+                <div class="editor-view" id="editorView">
+                    <!-- Quick Templates -->
+                    <div class="template-bar">
+                        <span class="template-label">Templates:</span>
+                        <button class="template-btn" data-text="Hello and welcome to Aura Voice! This is a premium, client-side Text-to-Speech experience designed with smooth transitions, beautiful typography, and live word highlighting. Feel free to customize the voice, speed, and pitch parameters below.">Welcome</button>
+                        <button class="template-btn" data-text="Testing rate, pitch, and voice synthesis compatibility across multiple browser environments. Let's make sure the audio queue clears correctly and that words align precisely with the highlighted text as they are spoken.">System Test</button>
+                        <button class="template-btn" data-text="Peter Piper picked a peck of pickled peppers. A peck of pickled peppers Peter Piper picked. If Peter Piper picked a peck of pickled peppers, where is the peck of pickled peppers Peter Piper picked?">Tongue Twister</button>
+                    </div>
+
+                    <!-- Text Input Area -->
+                    <div class="textarea-container">
+                        <textarea id="textInput" placeholder="Type or paste your text here..." aria-label="Text to speech input"></textarea>
+                        <button class="clear-btn" id="clearBtn" title="Clear text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            Clear
+                        </button>
+                    </div>
+
+                    <!-- Input Stats Bar -->
+                    <div class="stats-bar">
+                        <div class="stat-item"><span id="charCount" class="stat-val">0</span> chars</div>
+                        <div class="stat-item"><span id="wordCount" class="stat-val">0</span> words</div>
+                        <div class="stat-item"><span id="readingTime" class="stat-val">0m 0s</span> read time</div>
+                    </div>
+                </div>
+
+                <!-- 2. KARAOKE DISPLAY MODE -->
+                <div class="karaoke-view hidden" id="karaokeView">
+                    <div class="karaoke-header">
+                        <span class="karaoke-badge">
+                            <span class="pulse-dot"></span> Live Reading Mode
+                        </span>
+                        <button class="exit-btn" id="exitKaraokeBtn" title="Return to edit mode">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            Edit Text
+                        </button>
+                    </div>
+                    <div class="karaoke-text-container" id="karaokeTextContainer">
+                        <!-- Spans will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parameters panel (Voice, Rate, Pitch) -->
+            <div class="controls-grid">
+                <!-- Voice Select -->
+                <div class="control-group voice-group">
+                    <label for="voiceSelect">Voice</label>
+                    <div class="select-wrapper">
+                        <select id="voiceSelect" class="styled-select">
+                            <option value="">Loading system voices...</option>
+                        </select>
+                        <div class="select-arrow"></div>
+                    </div>
+                </div>
+
+                <!-- Speed / Rate Slider -->
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="rateSlider">Speed</label>
+                        <span class="slider-val" id="rateVal">1.0x</span>
+                    </div>
+                    <input type="range" id="rateSlider" min="0.5" max="2" step="0.1" value="1.0" class="styled-range">
+                </div>
+
+                <!-- Pitch Slider -->
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="pitchSlider">Pitch</label>
+                        <span class="slider-val" id="pitchVal">1.0</span>
+                    </div>
+                    <input type="range" id="pitchSlider" min="0.5" max="2" step="0.1" value="1.0" class="styled-range">
+                </div>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="playback-controls">
+                <button class="control-btn play-btn" id="playBtn" aria-label="Play speech">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span class="btn-text">Play</span>
+                </button>
+                <button class="control-btn pause-btn" id="pauseBtn" aria-label="Pause speech" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    <span class="btn-text">Pause</span>
+                </button>
+                <button class="control-btn stop-btn" id="stopBtn" aria-label="Stop speech" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><rect x="4" y="4" width="16" height="16"/></svg>
+                    <span class="btn-text">Stop</span>
+                </button>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>Made locally using the Web Speech API. No external API keys or servers required.</p>
+        </footer>
+    </div>
+    <script src="app.js" defer></script>
+</body>
+</html>

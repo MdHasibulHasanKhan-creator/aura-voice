@@ -1,0 +1,951 @@
+/* Redesigned Design System with CSS Variables */
+:root {
+    /* Palette A: Premium Dark Mode (Default) */
+    --bg-color: #0f140c;
+    --card-bg: rgba(26, 36, 21, 0.75);
+    --card-border: rgba(168, 244, 198, 0.08);
+    --card-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    
+    --text-main: #ffffff;
+    --text-muted: #9ab092;
+    --text-light: #5a6e55;
+    
+    --input-bg: rgba(14, 20, 11, 0.65);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --input-text: #ffffff;
+    
+    --accent-grad: linear-gradient(135deg, #4ade80 0%, #10b981 100%);
+    --accent-solid: #10b981;
+    --accent-hover: #059669;
+    --accent-glow: 0 4px 20px rgba(16, 185, 129, 0.35);
+    
+    --secondary-btn-bg: rgba(26, 36, 21, 0.55);
+    --secondary-btn-border: rgba(255, 255, 255, 0.12);
+    --secondary-btn-text: #ffffff;
+    --secondary-btn-hover: rgba(255, 255, 255, 0.08);
+    
+    --inactive-template-bg: rgba(255, 255, 255, 0.04);
+    --inactive-template-border: rgba(255, 255, 255, 0.08);
+    
+    --logo-grad: linear-gradient(135deg, #a3e635 0%, #34d399 100%);
+    
+    --karaoke-active-bg: rgba(16, 185, 129, 0.25);
+    --karaoke-active-text: #a3e635;
+    --karaoke-unspoken: rgba(154, 176, 146, 0.45);
+    --karaoke-spoken: #ffffff;
+    
+    --mesh-1: rgba(163, 230, 53, 0.05);
+    --mesh-2: rgba(52, 211, 153, 0.05);
+    --mesh-3: rgba(101, 163, 13, 0.04);
+    
+    /* Theme icon states */
+    --sun-display: block;
+    --moon-display: none;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-fast: all 0.15s ease;
+}
+
+.light-theme {
+    /* Palette B: Clean Light Mode */
+    --bg-color: #f8fafc;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --text-light: #94a3b8;
+    
+    --input-bg: #ffffff;
+    --input-border: #e2e8f0;
+    --input-text: #1e293b;
+    
+    --accent-grad: #059669;
+    --accent-solid: #059669;
+    --accent-hover: #047857;
+    --accent-glow: 0 4px 15px rgba(5, 150, 105, 0.15);
+    
+    --secondary-btn-bg: #e2e8f0;
+    --secondary-btn-border: rgba(0, 0, 0, 0.05);
+    --secondary-btn-text: #475569;
+    --secondary-btn-hover: #cbd5e1;
+    
+    --inactive-template-bg: rgba(0, 0, 0, 0.04);
+    --inactive-template-border: rgba(0, 0, 0, 0.06);
+    
+    --logo-grad: linear-gradient(135deg, #059669 0%, #34d399 100%);
+    
+    --karaoke-active-bg: rgba(5, 150, 105, 0.15);
+    --karaoke-active-text: #059669;
+    --karaoke-unspoken: rgba(71, 85, 105, 0.45);
+    --karaoke-spoken: #1e293b;
+    
+    --mesh-1: rgba(16, 185, 129, 0.03);
+    --mesh-2: rgba(52, 211, 153, 0.03);
+    --mesh-3: rgba(163, 230, 53, 0.02);
+    
+    /* Theme icon states */
+    --sun-display: none;
+    --moon-display: block;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    min-height: -webkit-fill-available; /* iOS Safari keyboard fix */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Allow page to scroll naturally on mobile */
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; /* Smooth momentum scroll on iOS */
+    position: relative;
+    background-color: var(--bg-color);
+    transition: var(--transition-smooth);
+}
+
+/* Cloudy premium background elements with smooth class transitions */
+.mesh-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: 
+        radial-gradient(circle at 10% 20%, var(--mesh-1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, var(--mesh-2) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, var(--mesh-3) 0%, transparent 50%);
+    filter: blur(40px);
+    transition: var(--transition-smooth);
+}
+
+/* Layout Containers */
+.app-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    /* Ensure container fills viewport height comfortably on mobile */
+    min-height: -webkit-fill-available;
+}
+
+.app-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.app-logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: var(--logo-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    transition: var(--transition-smooth);
+}
+
+.app-logo span {
+    font-weight: 700;
+}
+
+.app-subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    transition: var(--transition-smooth);
+}
+
+/* Theme Toggle Button inside header */
+.theme-toggle-btn {
+    background: var(--secondary-btn-bg);
+    border: 1px solid var(--secondary-btn-border);
+    color: var(--text-main);
+    /* 44px minimum touch target for mobile accessibility */
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    /* Prevent tap highlight flash on iOS */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: var(--transition-smooth);
+}
+
+.theme-toggle-btn:hover {
+    background: var(--secondary-btn-hover);
+    transform: scale(1.05);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle-btn .sun-icon {
+    display: var(--sun-display);
+    stroke: #f59e0b;
+    fill: #f59e0b;
+    transition: var(--transition-smooth);
+}
+
+.theme-toggle-btn .moon-icon {
+    display: var(--moon-display);
+    stroke: #475569;
+    fill: #475569;
+    transition: var(--transition-smooth);
+}
+
+/* Main Premium Glassmorphic Card (The Panel) */
+.main-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    /* Enforced transition for main container */
+    transition: var(--transition-smooth);
+}
+
+.main-card.is-playing-mode {
+    border-color: rgba(99, 102, 241, 0.25);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+.light-theme .main-card.is-playing-mode {
+    border-color: rgba(79, 70, 229, 0.15);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Compatibility Alert styling */
+.compat-alert {
+    background-color: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: var(--transition-smooth);
+}
+
+.compat-alert.hidden {
+    display: none;
+}
+
+.alert-icon {
+    flex-shrink: 0;
+    stroke: #f59e0b;
+}
+
+/* View Containers (Editor vs. Karaoke) */
+.view-container {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-view, .karaoke-view {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    transition: var(--transition-smooth);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Template Bar */
+.template-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.template-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-right: 0.25rem;
+    transition: var(--transition-smooth);
+}
+
+.template-btn {
+    background: var(--inactive-template-bg);
+    border: 1px solid var(--inactive-template-border);
+    color: var(--text-muted);
+    /* 44px minimum touch target height */
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.9rem; /* >= 16px renders as 16px-class on mobile */
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: var(--transition-smooth);
+}
+
+.template-btn:hover {
+    background: var(--accent-grad);
+    border-color: transparent;
+    color: #ffffff !important;
+    transform: translateY(-1.5px);
+    box-shadow: var(--accent-glow);
+}
+
+.template-btn:active {
+    transform: translateY(0);
+}
+
+/* Textarea styling */
+.textarea-container {
+    position: relative;
+    width: 100%;
+}
+
+textarea {
+    width: 100%;
+    height: 200px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 16px;
+    padding: 1.25rem;
+    font-family: inherit;
+    /* Minimum 16px prevents iOS/Android auto-zoom on focus */
+    font-size: max(1rem, 16px);
+    line-height: 1.6;
+    color: var(--input-text);
+    resize: none;
+    outline: none;
+    /* Smooth momentum scrolling inside textarea on iOS */
+    -webkit-overflow-scrolling: touch;
+    transition: var(--transition-smooth);
+}
+
+textarea::placeholder {
+    color: var(--text-light);
+}
+
+textarea:focus {
+    background: var(--input-bg);
+    border-color: var(--accent-solid);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+}
+
+.light-theme textarea:focus {
+    box-shadow: 0 0 15px rgba(79, 70, 229, 0.1);
+}
+
+/* Shake Animation on error */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out;
+    border-color: rgba(239, 68, 68, 0.8) !important;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.15) !important;
+}
+
+/* Clear button on textarea */
+.clear-btn {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background: var(--secondary-btn-bg);
+    border: 1px solid var(--secondary-btn-border);
+    border-radius: 8px;
+    /* 44px minimum touch target */
+    min-height: 44px;
+    padding: 0 0.9rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--secondary-btn-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: var(--transition-smooth);
+}
+
+.clear-btn:hover {
+    background: var(--secondary-btn-hover);
+    color: var(--text-main);
+    transform: translateY(-1px);
+}
+
+.clear-btn:active {
+    transform: scale(0.97);
+}
+
+.clear-btn svg {
+    stroke: currentColor;
+}
+
+/* Stats Bar */
+.stats-bar {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.stat-item {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.stat-val {
+    color: var(--text-main);
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+/* Karaoke View Mode */
+.karaoke-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 0.75rem;
+    transition: var(--transition-smooth);
+}
+
+.karaoke-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--secondary-btn-bg);
+    border: 1px solid var(--secondary-btn-border);
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+    transition: var(--transition-smooth);
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-solid);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(99, 102, 241, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+}
+
+.exit-btn {
+    background: var(--secondary-btn-bg);
+    border: 1px solid var(--secondary-btn-border);
+    color: var(--secondary-btn-text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    /* Enforced exit button transition */
+    transition: var(--transition-smooth);
+}
+
+.exit-btn:hover {
+    background: var(--secondary-btn-hover);
+    color: var(--text-main);
+}
+
+/* Karaoke text scrolling container */
+.karaoke-text-container {
+    height: 210px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    font-size: 1.45rem;
+    line-height: 1.95;
+    font-weight: 500;
+    color: var(--karaoke-unspoken);
+    word-break: break-word;
+    scroll-behavior: smooth;
+    transition: var(--transition-smooth);
+}
+
+/* Scrollbar customizations */
+.karaoke-text-container::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
+    width: 6px;
+}
+
+.karaoke-text-container::-webkit-scrollbar-track,
+textarea::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.karaoke-text-container::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 10px;
+}
+
+/* Word token styling */
+.word-token {
+    display: inline-block;
+    transition: all 0.15s ease;
+    cursor: default;
+    border-radius: 6px;
+    padding: 0 4px;
+    margin: 0 1px;
+}
+
+/* Active spoken word style */
+.word-token.active {
+    color: var(--karaoke-active-text);
+    background: var(--karaoke-active-bg);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transform: scale(1.04);
+    font-weight: 600;
+}
+
+/* Already spoken word style */
+.word-token.spoken {
+    color: var(--karaoke-spoken);
+    opacity: 0.9;
+}
+
+/* Controls Grid */
+.controls-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.25rem;
+    align-items: end;
+}
+
+@media (max-width: 600px) {
+    .controls-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.slider-val {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--secondary-btn-bg);
+    border: 1px solid var(--secondary-btn-border);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    /* Enforced slider value bubble transition */
+    transition: var(--transition-smooth);
+}
+
+/* Custom styled voice dropdown select */
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.styled-select {
+    width: 100%;
+    /* 44px minimum touch target */
+    height: 44px;
+    padding: 0 2.5rem 0 1rem;
+    font-family: inherit;
+    /* Minimum 16px prevents iOS/Android auto-zoom on focus */
+    font-size: max(0.9rem, 16px);
+    font-weight: 500;
+    color: var(--input-text);
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: var(--transition-smooth);
+}
+
+.styled-select:focus {
+    border-color: var(--accent-solid);
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.1);
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 6px;
+    background: transparent;
+    pointer-events: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+/* Custom styled sliders */
+.styled-range {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    outline: none;
+    /* Generous vertical margin provides a larger vertical touch zone */
+    margin: 20px 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y; /* Allow vertical scroll, handle horizontal drag */
+    transition: var(--transition-smooth);
+}
+
+.styled-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    /* 44px visible touch target via box-shadow halo trick */
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent-grad);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    box-shadow: var(--accent-glow), 0 0 0 10px transparent; /* Invisible 44px touch area */
+    transition: transform 0.1s ease, background 0.3s ease;
+}
+
+.styled-range::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.styled-range::-webkit-slider-thumb:active {
+    transform: scale(1.05);
+    box-shadow: var(--accent-glow), 0 0 0 12px rgba(16, 185, 129, 0.12);
+}
+
+/* Firefox slider thumb */
+.styled-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    box-shadow: var(--accent-glow);
+}
+
+/* Playback Control Bar - Glass-effect Buttons */
+.playback-controls {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.control-btn {
+    flex: 1;
+    /* 52px height exceeds 44px minimum touch target */
+    height: 52px;
+    min-height: 52px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    /* Remove tap highlight on mobile */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: var(--transition-smooth);
+}
+
+.control-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn-icon {
+    flex-shrink: 0;
+}
+
+/* Play Button specific - solid gradient in dark mode, royal purple in light */
+.play-btn {
+    background: var(--accent-grad);
+    border: none;
+    color: #ffffff;
+    box-shadow: var(--accent-glow);
+}
+
+.play-btn:hover:not(:disabled) {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--accent-glow);
+}
+
+.play-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.play-btn .btn-icon {
+    fill: #ffffff;
+}
+
+/* Pause & Stop Buttons - Translucent glass-effect */
+.pause-btn, .stop-btn {
+    background: var(--secondary-btn-bg);
+    border: 1px solid var(--secondary-btn-border);
+    color: var(--secondary-btn-text);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.pause-btn:hover:not(:disabled), .stop-btn:hover:not(:disabled) {
+    background: var(--secondary-btn-hover);
+    color: var(--text-main);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.light-theme .pause-btn:hover:not(:disabled), .light-theme .stop-btn:hover:not(:disabled) {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.pause-btn:active:not(:disabled), .stop-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.pause-btn .btn-icon, .stop-btn .btn-icon {
+    fill: currentColor;
+}
+
+/* Pause active/speaking class states */
+.main-card.is-paused .pause-btn {
+    background: var(--accent-grad);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: var(--accent-glow);
+}
+
+.main-card.is-paused .pause-btn .btn-icon {
+    fill: #ffffff;
+}
+
+/* App Footer */
+.app-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE MEDIA QUERIES
+   Covers: small phones (≤480px), tablets (≤768px)
+   ===================================================== */
+
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+        padding-top: 0;
+    }
+
+    .app-container {
+        padding: 1.25rem 1rem;
+        gap: 1.25rem;
+    }
+
+    .app-logo {
+        font-size: 2rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .main-card {
+        border-radius: 20px;
+        padding: 1.5rem 1.25rem;
+        gap: 1.5rem;
+    }
+
+    /* Collapse voice/speed/pitch grid to single column */
+    .controls-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* Template row wraps naturally */
+    .template-bar {
+        gap: 0.5rem;
+    }
+
+    .template-btn {
+        font-size: 0.82rem;
+        padding: 0.5rem 0.85rem;
+    }
+
+    /* Slightly smaller textarea on phones */
+    textarea {
+        height: 160px;
+        font-size: 16px; /* Hard-coded 16px for iOS anti-zoom */
+    }
+
+    /* Keep karaoke container from being too tall on phone */
+    .karaoke-text-container {
+        height: 160px;
+        font-size: 1.2rem;
+    }
+
+    /* Playback buttons fill width nicely */
+    .playback-controls {
+        flex-wrap: nowrap;
+        gap: 0.65rem;
+    }
+
+    .control-btn {
+        font-size: 0.9rem;
+        border-radius: 12px;
+    }
+
+    /* Select font-size hard-coded for iOS anti-zoom */
+    .styled-select {
+        font-size: 16px;
+    }
+
+    /* Stats bar: wrap on very small screens */
+    .stats-bar {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-logo {
+        font-size: 1.75rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .main-card {
+        padding: 1.25rem 1rem;
+        border-radius: 16px;
+    }
+
+    /* On very small screens, stack Pause/Stop vertically if needed */
+    .playback-controls {
+        gap: 0.5rem;
+    }
+
+    .control-btn .btn-text {
+        display: none; /* Icon-only buttons on tiny screens */
+    }
+
+    .control-btn {
+        gap: 0;
+    }
+
+    /* Karaoke text size for phones */
+    .karaoke-text-container {
+        font-size: 1rem;
+        height: 140px;
+    }
+
+    /* Tighter template bar on tiny phones */
+    .template-label {
+        width: 100%;
+        margin-bottom: 0.15rem;
+    }
+}
